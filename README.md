@@ -20,7 +20,7 @@
 
 ---
 
-Argus is a backend system that crawls websites, indexes their content, and exposes it through a search API. It's built around a decoupled worker architecture — the API server accepts crawl requests and the worker processes them off a Redis queue.
+Argus is a backend system that crawls websites, indexes their content, and exposes it through a search API. It's built around a decoupled worker architecture. The API server accepts crawl requests and the worker processes them off a Redis queue.
 
 The focus is on **clean architecture and solid engineering patterns**, not feature count.
 
@@ -52,20 +52,20 @@ The focus is on **clean architecture and solid engineering patterns**, not featu
 
 ## What's in it
 
-- **Async REST API** — FastAPI + Pydantic v2, versioned under `/api/v1/`
-- **Task queue** — Redis RPUSH/BLPOP with a separate high-priority queue
-- **Job completion tracking** — per-job pending counter in Redis; status flips to `completed` only when the last task finishes
-- **URL dedup** — Redis `SADD` for O(1) visited checks per job
-- **Full-text search** — PostgreSQL `tsvector` + GIN index, ranked with `ts_rank_cd`
-- **Search cache** — Redis with TTL
-- **Rate limiting** — sliding window per IP using Redis sorted sets
-- **Robots.txt** — fetched async, cached in Redis
-- **Retry logic** — exponential backoff with jitter on transient failures
-- **DLQ** — failed tasks get pushed to a dead letter queue for inspection
-- **Metrics** — Prometheus counters/histograms/gauges at `/metrics`
-- **Health checks** — probes Postgres + Redis connectivity
-- **Migrations** — Alembic with async engine support
-- **Containerized** — Docker Compose with health checks and dependency ordering
+- **Async REST API**: FastAPI + Pydantic v2, versioned under `/api/v1/`
+- **Task queue**: Redis RPUSH/BLPOP with a separate high-priority queue
+- **Job completion tracking**: per-job pending counter in Redis; status flips to `completed` only when the last task finishes
+- **URL dedup**: Redis `SADD` for O(1) visited checks per job
+- **Full-text search**: PostgreSQL `tsvector` + GIN index, ranked with `ts_rank_cd`
+- **Search cache**: Redis with TTL
+- **Rate limiting**: sliding window per IP using Redis sorted sets
+- **Robots.txt**: fetched async, cached in Redis
+- **Retry logic**: exponential backoff with jitter on transient failures
+- **DLQ**: failed tasks get pushed to a dead letter queue for inspection
+- **Metrics**: Prometheus counters/histograms/gauges at `/metrics`
+- **Health checks**: probes Postgres + Redis connectivity
+- **Migrations**: Alembic with async engine support
+- **Containerized**: Docker Compose with health checks and dependency ordering
 
 ---
 
@@ -108,7 +108,7 @@ This starts 4 containers:
 | Container | Role | Port |
 |---|---|---|
 | `argus_web` | API server | `8000` |
-| `argus_worker` | Crawl worker | — |
+| `argus_worker` | Crawl worker | n/a |
 | `argus_db` | PostgreSQL | `5433` |
 | `argus_redis` | Redis | `6379` |
 
@@ -201,11 +201,11 @@ python -m pytest -v
 
 ## Design notes
 
-**Job completion tracking** — In a system where one crawl job spawns many tasks, you need a way to know when they're all done. Argus uses a Redis counter: `INCRBY` before enqueuing children, `DECR` when each task finishes. The job is marked complete only when the counter hits zero. The increment happens *before* the tasks enter the queue, so the counter never transiently drops to zero mid-crawl.
+**Job completion tracking**: In a system where one crawl job spawns many tasks, you need a way to know when they're all done. Argus uses a Redis counter: `INCRBY` before enqueuing children, `DECR` when each task finishes. The job is marked complete only when the counter hits zero. The increment happens *before* the tasks enter the queue, so the counter never transiently drops to zero mid-crawl.
 
-**Redis as the only middleware** — Redis handles queues, dedup, caching, rate limiting, and the pending counter. One dependency instead of three (no Celery, no RabbitMQ, no memcached). The trade-off is that the queue patterns are hand-rolled, but that's the point — it demonstrates the underlying mechanics.
+**Redis as the only middleware**: Redis handles queues, dedup, caching, rate limiting, and the pending counter. One dependency instead of three (no Celery, no RabbitMQ, no memcached). The trade-off is that the queue patterns are hand-rolled, but that's the point. It demonstrates the underlying mechanics.
 
-**PostgreSQL full-text search** — `tsvector` + GIN is good enough for this scale and avoids adding Elasticsearch as a dependency. `ts_rank_cd` handles ranking, `ts_headline` generates snippets with highlighted matches.
+**PostgreSQL full-text search**: `tsvector` + GIN is good enough for this scale and avoids adding Elasticsearch as a dependency. `ts_rank_cd` handles ranking, `ts_headline` generates snippets with highlighted matches.
 
 ---
 
@@ -217,8 +217,8 @@ Key ones:
 
 | Variable | Default | What it does |
 |---|---|---|
-| `DATABASE_URL` | — | Postgres connection string |
-| `REDIS_URL` | — | Redis connection string |
+| `DATABASE_URL` | required | Postgres connection string |
+| `REDIS_URL` | required | Redis connection string |
 | `CRAWL_TIMEOUT_SECONDS` | `10` | HTTP timeout for the crawler |
 | `CRAWL_MAX_RETRIES` | `3` | Retry attempts with backoff |
 
