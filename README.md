@@ -12,6 +12,12 @@
   <img src="https://img.shields.io/badge/tests-18%20passing-brightgreen" alt="Tests" />
 </p>
 
+<p align="center">
+  <a href="https://argus-live.onrender.com"><strong>Live demo</strong></a>
+  ·
+  <a href="https://anuraggr.github.io/argus/">Start page (demo or source)</a>
+</p>
+
 ---
 
 Argus is a backend system that crawls websites, indexes their content, and exposes it through a search API. It's built around a decoupled worker architecture — the API server accepts crawl requests and the worker processes them off a Redis queue.
