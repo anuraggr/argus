@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argus: crawl, index, search</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+    line-height: 1.55;
+  }
+  h1 { margin: 0; font-size: 2.6rem; letter-spacing: -0.02em; }
+  .tag { margin: 0.2rem 0 0; font-size: 1.15rem; opacity: 0.75; }
+  .intro { margin: 1.2rem 0 0; font-size: 1.05rem; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  @media (max-width: 560px) { .options { grid-template-columns: 1fr; } }
+  .option {
+    display: block;
+    border: 1px solid #8886;
+    border-radius: 12px;
+    padding: 1.4rem;
+    text-decoration: none;
+    color: inherit;
+  }
+  .option:hover { border-color: #2563eb; }
+  .option h2 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+  .option p { margin: 0; opacity: 0.8; }
+  .option .go { display: block; margin-top: 1rem; font-weight: 600; color: #2563eb; }
+  footer { margin-top: 2.5rem; font-size: 0.9rem; opacity: 0.7; }
+</style>
+</head>
+<body>
+  <h1>Argus</h1>
+  <p class="tag">Crawl. Index. Search.</p>
+  <p class="intro">
+    Argus is a web crawler and search API. It accepts a URL, crawls the site
+    through a background worker, indexes the page text, and serves ranked
+    full-text search results. Built with FastAPI, PostgreSQL, and Redis.
+  </p>
+
+  <div class="options">
+    <a class="option" href="https://argus-live.onrender.com">
+      <h2>Live demo</h2>
+      <p>Run a crawl from the browser and search the indexed pages. No signup needed.</p>
+      <span class="go">Open the live site</span>
+    </a>
+    <a class="option" href="https://github.com/anuraggr/argus">
+      <h2>Source code</h2>
+      <p>Read the architecture: task queue, worker, full-text search, tests, and design notes.</p>
+      <span class="go">View the GitHub repo</span>
+    </a>
+  </div>
+
+  <footer>Stack: Python, FastAPI, PostgreSQL, Redis, SQLAlchemy, Alembic, Docker.</footer>
+</body>
+</html>
